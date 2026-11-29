@@ -1,5 +1,5 @@
 ---
-- name: Configure UFW firewall for Direct Internet access
+- name: Configure UFW firewall for Kubernetes nodes
   hosts: kuber
   become: true
   gather_facts: false
@@ -45,7 +45,7 @@
         direction: incoming
         default: deny
 
-    - name: Allow outgoing traffic
+    - name: Set default outgoing policy to allow
       community.general.ufw:
         direction: outgoing
         default: allow
@@ -53,4 +53,3 @@
     - name: Enable UFW
       community.general.ufw:
         state: enabled
-

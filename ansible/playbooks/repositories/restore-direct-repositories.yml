@@ -1,0 +1,24 @@
+---
+- name: Restore direct Ubuntu repositories
+  hosts: kuber
+  become: true
+
+  tasks:
+    - name: Configure Ubuntu repositories
+      ansible.builtin.copy:
+        dest: /etc/apt/sources.list.d/ubuntu.sources
+        owner: root
+        group: root
+        mode: '0644'
+        content: |
+          Types: deb
+          URIs: http://ir.archive.ubuntu.com/ubuntu/
+          Suites: resolute resolute-updates resolute-backports
+          Components: main restricted universe multiverse
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+
+          Types: deb
+          URIs: http://security.ubuntu.com/ubuntu/
+          Suites: resolute-security
+          Components: main restricted universe multiverse
+          Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
